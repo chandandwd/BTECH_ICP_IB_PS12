@@ -1,0 +1,6 @@
+{
+  "name": "PropSlice — Fractional Real Estate Investment Portal",
+  "description": "Fractional real estate investment platform with role-based portals for Investors, Brokers, and Admins, atomic unit allocation, append-only paise ledger, and automated sale payouts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
