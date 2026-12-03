@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "PropSlice PS12 — Fractional Real Estate Investment Portal API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"aman@demo.com\",\n  \"password\": \"Investor@123\"\n}" },
+        "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+      }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Investor\",\n  \"email\": \"testinv@demo.com\",\n  \"phone\": \"9811223344\",\n  \"password\": \"Test@1234\",\n  \"role\": \"INVESTOR\"\n}" },
+        "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+      }
+    },
+    {
+      "name": "Auth - Me",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+      }
+    },
+    {
+      "name": "Properties - Marketplace List",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/properties?status=LIVE&page=1&limit=20", "host": ["{{baseUrl}}"], "path": ["properties"] }
+      }
+    },
+    {
+      "name": "Properties - Detail",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/properties/prop_noida_150", "host": ["{{baseUrl}}"], "path": ["properties", "prop_noida_150"] }
+      }
+    },
+    {
+      "name": "Investments - Buy Units (Atomic)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"propertyId\": \"prop_noida_150\",\n  \"units\": 20\n}" },
+        "url": { "raw": "{{baseUrl}}/investments", "host": ["{{baseUrl}}"], "path": ["investments"] }
+      }
+    },
+    {
+      "name": "Portfolio - Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/portfolio/summary", "host": ["{{baseUrl}}"], "path": ["portfolio", "summary"] }
+      }
+    },
+    {
+      "name": "Wallet - Balance",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/wallet", "host": ["{{baseUrl}}"], "path": ["wallet"] }
+      }
+    },
+    {
+      "name": "Wallet - Topup Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"amount\": 50000000\n}" },
+        "url": { "raw": "{{baseUrl}}/wallet/topup/order", "host": ["{{baseUrl}}"], "path": ["wallet", "topup", "order"] }
+      }
+    },
+    {
+      "name": "Admin - Payout Preview",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/properties/prop_ggn_golfcourse/payout-preview?salePrice=1600000000", "host": ["{{baseUrl}}"], "path": ["properties", "prop_ggn_golfcourse", "payout-preview"] }
+      }
+    },
+    {
+      "name": "Admin - Record Sale & Execute Payouts",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"salePrice\": 1600000000\n}" },
+        "url": { "raw": "{{baseUrl}}/properties/prop_ggn_golfcourse/sell", "host": ["{{baseUrl}}"], "path": ["properties", "prop_ggn_golfcourse", "sell"] }
+      }
+    },
+    {
+      "name": "Admin - Stats",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/admin/stats", "host": ["{{baseUrl}}"], "path": ["admin", "stats"] }
+      }
+    }
+  ]
+}
